@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <title>one more sentence.</title>
+  <meta name="description" content="A collaborative story written by strangers, one sentence at a time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --paper:#fff; --ink:#242424; --muted:#777; --line:#deddd8; --bg:#f4f3ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial, sans-serif; }
+    .shell { max-width:1100px; margin:0 auto; padding:34px 30px 70px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    h1 { margin:0; font-size:clamp(25px,4vw,36px); font-weight:500; letter-spacing:-1.3px; }
+    .top-actions { display:flex; gap:18px; align-items:center; }
+    button { font:inherit; cursor:pointer; }
+    .icon-button { border:0; background:transparent; color:var(--ink); padding:7px; display:inline-flex; align-items:center; justify-content:center; }
+    .icon-button:hover { opacity:.58; }
+    .intro { margin:15px 0 23px; max-width:760px; color:#555; font-size:13px; line-height:1.6; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; padding:15px 0 18px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .stat-value { display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+    .stat-label { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .document-wrap { padding:28px 0 0; }
+    .document { max-width:850px; min-height:65vh; margin:0 auto; padding:44px clamp(24px,6vw,76px) 65px; background:var(--paper); box-shadow:0 1px 5px #0000000a; }
+    .doc-title { margin:0 0 28px; font:700 19px "Courier Prime", monospace; }
+    #story { white-space:pre-wrap; overflow-wrap:anywhere; font:16px/1.65 "Courier Prime", "Courier New", monospace; }
+    .empty { color:#999; }
+    .doc-footer { max-width:850px; margin:10px auto 0; text-align:right; color:#888; font-size:11px; }
+    .editor { display:none; max-width:850px; margin:16px auto 0; padding:18px 22px; background:#fff; border:1px solid var(--line); }
+    .editor.open { display:block; }
+    .editor textarea { display:block; width:100%; min-height:95px; resize:vertical; border:0; outline:0; padding:8px 0; color:var(--ink); font:16px/1.6 "Courier Prime", monospace; }
+    .editor-row { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:11px; }
+    .editor-actions { display:flex; align-items:center; gap:12px; }
+    .plain-button { border:1px solid var(--ink); background:var(--ink); color:#fff; padding:9px 15px; font-size:12px; }
+    .plain-button:disabled { opacity:.35; cursor:not-allowed; }
+    .text-button { border:0; background:transparent; color:#555; padding:8px 0; font-size:12px; }
+    .notice { margin-top:12px; font-size:12px; line-height:1.5; color:#666; }
+    .payment-step { display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+    .payment-step.show { display:block; }
+    .payment-step p { font-size:13px; line-height:1.5; }
+    .status { min-height:18px; margin-top:10px; font-size:12px; color:#8a3c2c; }
+    .modal { display:none; position:fixed; inset:0; background:#0006; padding:20px; align-items:center; justify-content:center; }
+    .modal.show { display:flex; }
+    .modal-card { max-width:440px; width:100%; background:#fff; padding:24px; line-height:1.6; font-size:13px; }
+    .modal-card h2 { margin-top:0; font-size:17px; }
+    .modal-card button { margin-top:12px; }
+    @media(max-width:600px) {
+      .shell { padding:23px 17px 45px; }
+      .stats { gap:8px; }
+      .stat-value { font-size:17px; }
+      .document { padding:30px 22px 45px; }
+      #story { font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>one more sentence.</h1>
+      <div class="top-actions">
+        <button class="icon-button" id="typeButton" aria-label="Write the next sentence" title="Write the next sentence">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16M7 16.5l9.8-9.8a2.12 2.12 0 0 1 3 3L10 19.5 6 20l1-3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 9.5l3 3" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <button class="icon-button" id="infoButton" aria-label="About this project" title="About this project">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <p class="intro">A collaborative story written by strangers, one sentence at a time. Each £1 contribution adds one sentence of up to 250 characters. You can contribute as often as you like; what has already been written cannot be changed. The story closes to new contributions one year after its launch.</p>
+
+    <section class="stats" aria-label="Story statistics">
+      <div><span class="stat-value" id="contributionCount">—</span><span class="stat-label">Contributions</span></div>
+      <div><span class="stat-value" id="characterCount">—</span><span class="stat-label">Characters</span></div>
+      <div><span class="stat-value" id="countdown">Launch date TBD</span><span class="stat-label" id="countdownLabel">Time remaining</span></div>
+    </section>
+
+    <div class="document-wrap">
+      <article class="document" aria-label="The story document">
+        <h2 class="doc-title">one more sentence.</h2>
+        <div id="story"><span class="empty">The story will appear here when the first sentence is contributed.</span></div>
+      </article>
+      <div class="doc-footer" id="storyStatus">A story in progress.</div>
+    </div>
+
+    <section class="editor" id="editor" aria-label="Write a contribution">
+      <textarea id="sentenceInput" maxlength="250" placeholder="Write the next sentence..." aria-label="Your sentence"></textarea>
+      <div class="editor-row">
+        <span id="charCounter">0 / 250</span>
+        <span class="editor-actions">
+          <button class="text-button" id="cancelButton">Cancel</button>
+          <button class="plain-button" id="submitButton" disabled>Submit</button>
+        </span>
+      </div>
+      <div class="notice">One contribution per £1. You may submit multiple times. Your sentence must end with a full stop. Use a line break to start a new paragraph.</div>
+      <div class="payment-step" id="paymentStep">
+        <strong>Continue with your contribution</strong>
+        <p id="previewText"></p>
+        <p>Amount due: <strong>£1.00</strong></p>
+        <p>Payments are not connected yet. This is a preview of the submission flow; no payment will be taken and nothing will be published.</p>
+      </div>
+      <div class="status" id="formStatus" role="status"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-card">
+      <h2 id="infoTitle">About this story</h2>
+      <p>This is an open-ended collaborative writing project. Each paid contribution adds one sentence to the end of the document. Contributions cannot be edited after publication. The document remains readable after contributions close.</p>
+      <p>Please do not submit personal information or unlawful material. Contributions may be removed where legally required.</p>
+      <button class="plain-button" id="closeInfo">Close</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    // Replace the placeholders in config.js with your Supabase project URL and publishable key.
+    const CONFIG = window.OMS_CONFIG || {};
+    const PROJECT_URL = CONFIG.SUPABASE_URL || "";
+    const PUBLISHABLE_KEY = CONFIG.SUPABASE_PUBLISHABLE_KEY || "";
+
+    const $ = (id) => document.getElementById(id);
+    let allContributions = [];
+    let settings = null;
+    let clockTimer = null;
+
+    function formatNumber(n) { return new Intl.NumberFormat("en-GB").format(n); }
+    function renderStory(rows) {
+      const story = $("story");
+      if (!rows.length) {
+        story.innerHTML = '<span class="empty">The story will appear here when the first sentence is contributed.</span>';
+        return;
+      }
+      story.replaceChildren();
+      rows.forEach((row, index) => {
+        if (index > 0 && row.paragraph_break_before) story.append(document.createTextNode("\n\n"));
+        else if (index > 0) story.append(document.createTextNode(" "));
+        story.append(document.createTextNode(row.sentence));
+      });
+    }
+    function renderStats(rows) {
+      $("contributionCount").textContent = formatNumber(rows.length);
+      $("characterCount").textContent = formatNumber(rows.reduce((sum, row) => sum + [...row.sentence].length, 0));
+    }
+    function setCountdown() {
+      if (!settings || !settings.launch_at || !settings.closes_at) {
+        $("countdown").textContent = "Launch date TBD";
+        $("countdownLabel").textContent = "Time remaining";
+        $("storyStatus").textContent = "A story in progress.";
+        $("typeButton").disabled = false;
+        return;
+      }
+      const now = Date.now();
+      const close = new Date(settings.closes_at).getTime();
+      const diff = close - now;
+      if (diff <= 0) {
+        $("countdown").textContent = "Closed";
+        $("countdownLabel").textContent = "Contributions have ended";
+        $("storyStatus").textContent = "The story is complete. It remains open to read.";
+        $("typeButton").style.display = "none";
+        $("editor").classList.remove("open");
+        return;
+      }
+      $("typeButton").style.display = "inline-flex";
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor(diff / 3600000) % 24;
+      const minutes = Math.floor(diff / 60000) % 60;
+      const seconds = Math.floor(diff / 1000) % 60;
+      $("countdown").textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      $("countdownLabel").textContent = "Time remaining";
+    }
+    async function loadData() {
+      if (!PROJECT_URL || !PUBLISHABLE_KEY) {
+        $("storyStatus").textContent = "Connect the Supabase settings in config.js to load the live story.";
+        return;
+      }
+      const headers = { apikey: PUBLISHABLE_KEY, Authorization: `Bearer ${PUBLISHABLE_KEY}` };
+      try {
+        const [storyResponse, settingsResponse] = await Promise.all([
+          fetch(`${PROJECT_URL}/rest/v1/contributions?select=sequence_number,sentence,paragraph_break_before&order=sequence_number.asc`, { headers }),
+          fetch(`${PROJECT_URL}/rest/v1/project_settings?select=launch_at,closes_at&id=eq.true`, { headers })
+        ]);
+        if (!storyResponse.ok) throw new Error(`Story request failed (${storyResponse.status}).`);
+        if (!settingsResponse.ok) throw new Error(`Settings request failed (${settingsResponse.status}).`);
+        allContributions = await storyResponse.json();
+        const settingRows = await settingsResponse.json();
+        settings = settingRows[0] || null;
+        renderStory(allContributions);
+        renderStats(allContributions);
+        $("storyStatus").textContent = allContributions.length ? `${formatNumber(allContributions.length)} contributions` : "A story waiting to begin.";
+        setCountdown();
+      } catch (error) {
+        $("storyStatus").textContent = "The story could not be loaded. Check the Supabase connection and table permissions.";
+        console.error(error);
+      }
+    }
+
+    $("typeButton").addEventListener("click", () => {
+      if (settings && settings.closes_at && Date.now() >= new Date(settings.closes_at).getTime()) return;
+      $("editor").classList.add("open");
+      $("paymentStep").classList.remove("show");
+      $("formStatus").textContent = "";
+      $("sentenceInput").focus();
+      $("editor").scrollIntoView({ behavior: "smooth", block: "end" });
+    });
+    $("cancelButton").addEventListener("click", () => {
+      $("editor").classList.remove("open");
+      $("sentenceInput").value = "";
+      updateEditor();
+    });
+    function updateEditor() {
+      const value = $("sentenceInput").value;
+      const trimmed = value.trim();
+      $("charCounter").textContent = `${[...value].length} / 250`;
+      const valid = trimmed.length > 0 && [...value].length <= 250 && trimmed.endsWith(".");
+      $("submitButton").disabled = !valid;
+      $("paymentStep").classList.remove("show");
+      $("formStatus").textContent = trimmed && !trimmed.endsWith(".") ? "Your contribution must end with a full stop." : "";
+    }
+    $("sentenceInput").addEventListener("input", updateEditor);
+    $("submitButton").addEventListener("click", () => {
+      const value = $("sentenceInput").value;
+      $("previewText").textContent = value;
+      $("paymentStep").classList.add("show");
+      $("paymentStep").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    $("infoButton").addEventListener("click", () => $("infoModal").classList.add("show"));
+    $("closeInfo").addEventListener("click", () => $("infoModal").classList.remove("show"));
+    $("infoModal").addEventListener("click", (event) => {
+      if (event.target === $("infoModal")) $("infoModal").classList.remove("show");
+    });
+
+    loadData();
+    clockTimer = setInterval(setCountdown, 1000);
+    // Refresh the public story periodically so new contributions appear without reloading.
+    setInterval(loadData, 30000);
+  </script>
+</body>
+</html>
